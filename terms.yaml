@@ -2,7 +2,7 @@
 # Each entry: id, namespace, definition, values (if closed), source.
 # SHA of each entry lives in SIGNATURES.md.
 
-version: 0.1.0
+version: 0.2.0
 generated: 2026-07-09
 principal: Ty Grupel
 jira_base: https://wildpoppyengineering.atlassian.net
@@ -71,6 +71,25 @@ terms:
     status: active
     governs: tcr namespace
     definition: Skills.md Schema (T-box) Register. Canonical A-box for T-Box Change Records.
+    parent_epic: WPE-4
+    labels_required: [abb:tbox, togaf-layer:business, togaf-layer:data, continuum-level:strategic]
+    child_convention:
+      issuetype: Task
+      parent: WPE-4
+      relates_to: [WPE-89]
+      summary_pattern: "TCR-YYYY-NNN — <change summary>"
+    promotion_criteria:
+      - Commit merged to main on wildpoppyclub/tbox.
+      - Verification prompt answered identically by all bound terminals in field `verification_result`.
+      - Coherence cron has run at least once against the new SHA without divergence at severity ≥ major.
+    retirement_rules:
+      - Namespace values may be retired only via a TCR with severity=major or higher.
+      - Retired terms remain in terms.yaml with `status: retired` and a `retired_at` SHA; never deleted.
+      - Retirement window: 30 days advisory, then hard-deprecated at next monthly retro.
+    mutation_protocol:
+      - No mutation without a TCR ticket in Backlog or Selected for Development.
+      - Every mutation increments the T-box SHA on main; each terminal must re-verify.
+      - Rollback closes at the next Monthly Architecture Retrospective via Page 8 sign-off (see rule.rollback-window).
 
   # ─── Terminals ──────────────────────────────────────────────────
   - id: terminal
@@ -140,7 +159,52 @@ terms:
     id_pattern: TCR-YYYY-NNN
     definition: T-Box Change Record. A-box entry authorising a T-box modification.
     status_workflow: [draft, proposed, propagating, verified, rollback-open, closed]
-    fields: [title, scope, rationale, change_summary, commit_sha, affected_terminals, propagation_status, verification_result, rollback_opens, rollback_closes, closed_by, linked_adr, coherence_cron_ref, severity]
+    fields:
+      - name: title
+        required: true
+        format: "TCR-YYYY-NNN — <change summary>"
+      - name: scope
+        required: true
+        values: [terms, ontology, signatures, register, standing-rule, prompt, other]
+      - name: rationale
+        required: true
+      - name: change_summary
+        required: true
+      - name: sha_before
+        required: true
+        format: short-git-sha (7 chars)
+      - name: sha_after
+        required: true
+        format: short-git-sha (7 chars)
+      - name: affected_terminals
+        required: true
+        values_from: terminal namespace
+      - name: propagation_status
+        required: true
+        per_terminal: true
+        values: [pending, applied, failed, n/a]
+      - name: verification_result
+        required: true
+        per_terminal: true
+        format: table matching prompt.verification output
+      - name: rollback_opens
+        required: true
+        format: ISO-8601 datetime
+      - name: rollback_closes
+        required: false
+        note: set on Page 8 sign-off at monthly retro
+      - name: closed_by
+        required: false
+        format: retro date + retro ticket key
+      - name: linked_adr
+        required: false
+        format: WPE-<n>
+      - name: coherence_cron_ref
+        required: false
+        format: cron run ID or timestamp
+      - name: severity
+        required: true
+        values_from: severity term
 
   # ─── Verification prompt (canonical) ─────────────────────────────
   - id: prompt.verification
