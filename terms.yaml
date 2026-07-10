@@ -2,8 +2,8 @@
 # Each entry: id, namespace, definition, values (if closed), source.
 # SHA of each entry lives in SIGNATURES.md.
 
-version: 0.2.0
-generated: 2026-07-09
+version: 0.3.0
+generated: 2026-07-10
 principal: Ty Grupel
 jira_base: https://wildpoppyengineering.atlassian.net
 
@@ -151,6 +151,20 @@ terms:
     binds: all terminals
     value: "T-Box: <sha> (<timestamp>)"
     definition: First line of every session response. Missing preamble = output is advisory only.
+
+  # ─── Canons (governed communication doctrine) ────────────────────
+  - id: canon
+    namespace: grammar
+    definition: A governed communication doctrine distilled from a canonical source text. Canonical bodies live in the Perplexity skill store, mirrored here by reference only (per README).
+    values: [alex]
+
+  - id: canon.alex
+    namespace: canon
+    definition: The Alex Canon. Distilled checklist from Alex Hormozi's $100M Offers. Governs all sales, marketing, and business communication artefacts; invoked by the principal when writing customer tenders and offer documents.
+    canonical_body: Perplexity skill store — skill `alex-canon` (user scope), mirrored by reference only
+    covers: [grand-slam-offer, value-equation, starving-crowd, pricing-anchoring, value-stack, guarantee-architecture, scarcity-urgency, proof, objection-annihilation, naming-framing, copy-triggers, page-structure]
+    invocation: explicit by principal (@alex-canon) for tenders, offers, sales and marketing communications
+    source: 100m-Offers-Applied-to-Offer-Pages.txt (uploaded 2026-07-10, TCR-2026-003)
 
   # ─── TCR (change record) ────────────────────────────────────────
   - id: tcr
