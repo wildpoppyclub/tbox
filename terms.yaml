@@ -2,8 +2,8 @@
 # Each entry: id, namespace, definition, values (if closed), source.
 # SHA of each entry lives in SIGNATURES.md.
 
-version: 0.3.0
-generated: 2026-07-10
+version: 0.4.0
+generated: 2026-07-29
 principal: Ty Grupel
 jira_base: https://wildpoppyengineering.atlassian.net
 
@@ -34,7 +34,37 @@ terms:
   - id: namespace
     namespace: grammar
     definition: Label prefix that binds a term to its ontology tier.
-    values: [gap, adr, abb, sbb, lgm, tcr, node, togaf-layer, continuum-level, snapshot-month, register, type, severity, terminals-affected]
+    values: [gap, adr, abb, sbb, lgm, tcr, node, togaf-layer, continuum-level, snapshot-month, register, space, type, severity, terminals-affected]
+
+  # ─── Enterprise spaces (closed value set) ────────────────────────
+  - id: space
+    namespace: grammar
+    definition: Enterprise space. A Jira project key that scopes identifiers (ADR-<SPACE>-NNN) and A-box residency. Spaces partition work; they do not partition the registers of record.
+    values: [wpe, ica, icn, tyg]
+
+  - id: space.wpe
+    namespace: space
+    jira_key: WPE
+    scope: enterprise-wide
+    definition: Wild Poppy Engineering. Enterprise-wide space. Sole home of all registers of record.
+
+  - id: space.ica
+    namespace: space
+    jira_key: ICA
+    scope: product
+    definition: Innovation Commons Automation.
+
+  - id: space.icn
+    namespace: space
+    jira_key: ICN
+    scope: product
+    definition: Innovation Commons Newsletter.
+
+  - id: space.tyg
+    namespace: space
+    jira_key: TYG
+    scope: personal
+    definition: Ty Grupel. Fourth enterprise space; personal workstream. Carries no register of its own — gap, adr, bb, lgm and tcr instances remain WPE-homed (ADR-WPE-019).
 
   # ─── Registers of record ────────────────────────────────────────
   - id: register.gap

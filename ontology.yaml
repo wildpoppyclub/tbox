@@ -2,8 +2,8 @@
 # Each entry: subject, predicate, object.
 # Closed set of predicates: is_a, part_of, governs, mirrors, instance_of, binds, supersedes, verifies
 
-version: 0.2.0
-generated: 2026-07-10
+version: 0.3.0
+generated: 2026-07-29
 
 predicates:
   - is_a          # A is a kind of B
@@ -37,6 +37,20 @@ relations:
   - [register.lgm, part_of, "WPE-4 Enterprise Architecture Practice"]
   - [register.tcr, part_of, "WPE-4 Enterprise Architecture Practice"]
 
+  # ── Enterprise spaces ──────────────────────────────────────────
+  - [space.wpe, instance_of, space]
+  - [space.ica, instance_of, space]
+  - [space.icn, instance_of, space]
+  - [space.tyg, instance_of, space]
+
+  # ── Registers stay WPE-homed however many spaces exist ─────────
+  - [register.gap, part_of, space.wpe]
+  - [register.adr, part_of, space.wpe]
+  - [register.bb,  part_of, space.wpe]
+  - [register.lgm, part_of, space.wpe]
+  - [register.tcr, part_of, space.wpe]
+  - ["ADR-WPE-019", governs, space.tyg]
+
   # ── Terminals are instances of terminal grammar ────────────────
   - [terminal.perplexity, instance_of, terminal]
   - [terminal.claude,     instance_of, terminal]
@@ -67,3 +81,5 @@ relations:
   # These are things some prior terminal might assert; declared false.
   - [register.lgm, is_a, "active register"]   # FALSE — LGM is Archived
   - ["WPE-89",     is_a, "finance ticket"]    # FALSE — repurposed 2026-07-09
+  - [space.tyg,    is_a, "register home"]     # FALSE — registers stay WPE-homed (ADR-WPE-019)
+  - [space.tyg,    is_a, "node value"]        # FALSE — node:* was retired into abb:*/sbb:* (ADR-WPE-010)
