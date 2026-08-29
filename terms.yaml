@@ -2,7 +2,7 @@
 # Each entry: id, namespace, definition, values (if closed), source.
 # SHA of each entry lives in SIGNATURES.md.
 
-version: 0.4.0
+version: 0.5.0
 generated: 2026-07-29
 principal: Ty Grupel
 jira_base: https://wildpoppyengineering.atlassian.net
@@ -39,32 +39,42 @@ terms:
   # ─── Enterprise spaces (closed value set) ────────────────────────
   - id: space
     namespace: grammar
-    definition: Enterprise space. A Jira project key that scopes identifiers (ADR-<SPACE>-NNN) and A-box residency. Spaces partition work; they do not partition the registers of record.
-    values: [wpe, ica, icn, tyg]
+    definition: "Enterprise space. A Jira project key that scopes identifiers (ADR-<SPACE>-NNN) and A-box residency. Spaces partition work; they do not partition the registers of record. Spaces with `register_home: true` carry their own registers of record."
+    values: [wpe, ica, icn, tyg, aur]
 
   - id: space.wpe
     namespace: space
     jira_key: WPE
+    register_home: true
     scope: enterprise-wide
     definition: Wild Poppy Engineering. Enterprise-wide space. Sole home of all registers of record.
 
   - id: space.ica
     namespace: space
     jira_key: ICA
+    register_home: false
     scope: product
     definition: Innovation Commons Automation.
 
   - id: space.icn
     namespace: space
     jira_key: ICN
+    register_home: false
     scope: product
     definition: Innovation Commons Newsletter.
 
   - id: space.tyg
     namespace: space
     jira_key: TYG
+    register_home: false
     scope: personal
     definition: Ty Grupel. Fourth enterprise space; personal workstream. Carries no register of its own — gap, adr, bb, lgm and tcr instances remain WPE-homed (ADR-WPE-019).
+
+  - id: space.aur
+    namespace: space
+    jira_key: AUR
+    register_home: true
+    definition: Auric Finance. Fifth enterprise space; separate company. Inherits the shared T-box; carries its own gap, adr and bb registers (AUR-1..AUR-3). TCRs stay WPE-homed (ADR-WPE-020).
 
   # ─── Registers of record ────────────────────────────────────────
   - id: register.gap
