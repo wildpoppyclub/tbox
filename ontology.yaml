@@ -2,7 +2,7 @@
 # Each entry: subject, predicate, object.
 # Closed set of predicates: is_a, part_of, governs, mirrors, instance_of, binds, supersedes, verifies
 
-version: 0.3.0
+version: 0.4.0
 generated: 2026-07-29
 
 predicates:
@@ -42,14 +42,19 @@ relations:
   - [space.ica, instance_of, space]
   - [space.icn, instance_of, space]
   - [space.tyg, instance_of, space]
+  - [space.aur, instance_of, space]
 
-  # ── Registers stay WPE-homed however many spaces exist ─────────
+  # ── Registers stay WPE-homed for spaces without register_home ──
   - [register.gap, part_of, space.wpe]
   - [register.adr, part_of, space.wpe]
   - [register.bb,  part_of, space.wpe]
   - [register.lgm, part_of, space.wpe]
   - [register.tcr, part_of, space.wpe]
   - ["ADR-WPE-019", governs, space.tyg]
+  - [space.aur, is_a, "register home"]
+  - ["ADR-WPE-020", governs, space.aur]
+  # NOTE: do NOT add any abb:auric-powerpoint-deck relation — that BB was retired
+  # on 2026-08-29 (AUR-4, ADR-WPE-020 decision 4 reversed). Not an architectural BB.
 
   # ── Terminals are instances of terminal grammar ────────────────
   - [terminal.perplexity, instance_of, terminal]
