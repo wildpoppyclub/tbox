@@ -36,7 +36,7 @@ Regenerated on every commit to main. Referenced by TCR entries in WPE-89.
 
 - **sha_before:** `23663b6`
 - **sha_after:** `FILL-IN` (merge commit)
-- **Committed:** 2026-08-29T05:45Z
+- **Committed:** 2026-08-29T06:06Z
 - **Scope:** terms, ontology, signatures
 - **Change:** mint AUR (fifth space, first register-home space besides WPE); add register_home property; narrow register-homing comment. Ref: ADR-WPE-020 (WPE-100) · WPE-99.
 
@@ -45,7 +45,7 @@ Regenerated on every commit to main. Referenced by TCR entries in WPE-89.
 | File | git-blob SHA |
 |---|---|
 | `terms.yaml` | `e97b9ef1e749d6861ec0efb982bf471baa46c6ff` |
-| `ontology.yaml` | `80dd84e3ff31de164ca6218d6be00fa9336cdd38` |
+| `ontology.yaml` | `5bf43956d2fd8f67424d0aa601a5b5cb482ce242` |
 | `README.md` | `c90985ac9072efd1dd21c1ab6434fc7006966073` |
 
 ## Terminals bound
