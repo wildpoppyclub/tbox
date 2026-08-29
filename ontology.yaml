@@ -53,7 +53,8 @@ relations:
   - ["ADR-WPE-019", governs, space.tyg]
   - [space.aur, is_a, "register home"]
   - ["ADR-WPE-020", governs, space.aur]
-  - ["abb:auric-powerpoint-deck", part_of, space.aur]
+  # NOTE: do NOT add any abb:auric-powerpoint-deck relation — that BB was retired
+  # on 2026-08-29 (AUR-4, ADR-WPE-020 decision 4 reversed). Not an architectural BB.
 
   # ── Terminals are instances of terminal grammar ────────────────
   - [terminal.perplexity, instance_of, terminal]
